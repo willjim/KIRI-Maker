@@ -136,9 +136,9 @@ export function parseNuxtSharePage(html) {
   if (!match) throw new Error('Page does not contain Nuxt model data');
 
   const data = JSON.parse(match[1]);
+  let sogUrl = null;
   let plyUrl = null;
   let pcdUrl = null;
-  let splatUrl = null;
   let camerasUrl = null;
   let unsupportedMeshUrl = null;
 
@@ -146,7 +146,7 @@ export function parseNuxtSharePage(html) {
     if (typeof value !== 'string') continue;
     const normalized = value.replace(/\\u002F/g, '/');
     if (!normalized.startsWith('https://')) continue;
-    if (normalized.includes('.splat')) splatUrl = normalized;
+    if (normalized.toLowerCase().includes('.sog')) sogUrl = normalized;
     if (normalized.includes('cameras.json')) camerasUrl = normalized;
     if (normalized.includes('.glb')) unsupportedMeshUrl = normalized;
     if (normalized.includes('.ply')) {
@@ -155,15 +155,15 @@ export function parseNuxtSharePage(html) {
     }
   }
 
-  if (!splatUrl && !plyUrl) {
+  if (!sogUrl && !plyUrl) {
     if (unsupportedMeshUrl) throw new Error('This KIRI Engine share is a Mesh model, not 3DGS');
-    throw new Error('No supported Splat or PLY asset found');
+    throw new Error('No supported SOG or PLY asset found');
   }
 
   return {
     source: 'kiri',
     name: findModelName(data, 'KIRI Engine Model'),
-    splatUrl,
+    sogUrl,
     plyUrl,
     pcdUrl,
     camerasUrl

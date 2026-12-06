@@ -367,10 +367,10 @@
       <p class="lang-en">The system fetches and renders 3DGS Gaussian splats and particle models directly from supported public share URLs:</p>
       
       <ol class="lang-zh">
-        <li><strong>通过分享链接加载</strong>：在首页中央的输入框（或者在模型加载后的顶部菜单栏）粘贴 Kiri Engine、Polycam、Luma 或 Insta360 分享地址，然后点击「<strong>加载</strong>」按钮。系统会自动解析并加载 PLY、Splat 或 SOG 模型。</li>
+        <li><strong>通过分享链接加载</strong>：在首页中央的输入框（或者在模型加载后的顶部菜单栏）粘贴 Kiri Engine、Polycam、Luma 或 Insta360 分享地址，然后点击「<strong>加载</strong>」按钮。Kiri Engine 会优先加载 SOG；其他来源按可用格式加载 PLY、Splat 或 SOG。某种格式加载失败时会尝试其余可用格式。</li>
       </ol>
       <ol class="lang-en">
-        <li><strong>Load via Share Link</strong>: Paste a Kiri Engine, Polycam, Luma, or Insta360 share URL in the centered input box (or in the top toolbar after loading), then click the <strong>Load</strong> button. The system automatically fetches, parses, and loads PLY, Splat, or SOG model data.</li>
+        <li><strong>Load via Share Link</strong>: Paste a Kiri Engine, Polycam, Luma, or Insta360 share URL in the centered input box (or in the top toolbar after loading), then click the <strong>Load</strong> button. KIRI Engine shares prefer SOG; other sources use their available PLY, Splat, or SOG assets. If one format fails to load, the app tries another available format.</li>
       </ol>
     </div>
 
@@ -383,6 +383,7 @@
         <li><strong>视角旋转</strong>：在 3D 画布区域，按住 <strong>鼠标左键</strong> 并拖拽。</li>
         <li><strong>视角平移</strong>：按住 <strong>鼠标右键</strong> 并拖拽。</li>
         <li><strong>场景缩放</strong>：滚动 <strong>鼠标中键滚轮</strong>。系统支持极小距离缩放，可将视角拉得极近来观测模型微小细节。</li>
+        <li><strong>桌面行走模式</strong>：加载模型后，点击左下角行走图标。使用 <strong>WASD</strong> 移动、<strong>空格</strong>跳跃；在画布上单击左键进入 360° 自由视角，按 <strong>Esc</strong> 退出，按住右键拖动可平移视角。手机和平板不提供此模式。</li>
         <li><strong>渲染模式切换</strong>：
           <ul>
             <li><span class="badge badge-spark"><svg class="ui-icon inline-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>3D 实景</span>：照片级写实的高保真 3D 高斯着色画面。新导入模型默认关闭背景裁剪；可在「渲染设置 → 3DGS 设置」中开启并调整裁剪范围与形状，后续切换菜单时会保留设置。</li>
@@ -394,6 +395,7 @@
         <li><strong>Rotate View</strong>: Press and hold the <strong>Left Mouse Button</strong> and drag on the 3D canvas area.</li>
         <li><strong>Pan View</strong>: Press and hold the <strong>Right Mouse Button</strong> and drag.</li>
         <li><strong>Zooming</strong>: Scroll the <strong>Middle Mouse Wheel</strong>. The system supports micro-distance zooming, allowing you to get extremely close to observe fine details of the model.</li>
+        <li><strong>Desktop Walk Mode</strong>: After loading a model, click the walk icon in the lower-left panel. Use <strong>WASD</strong> to move and <strong>Space</strong> to jump. Left-click the canvas for 360° free look, press <strong>Esc</strong> to exit, and right-drag to pan. Walk Mode is unavailable on phones and tablets.</li>
         <li><strong>Initial Auto-Fit Zoom</strong>: When a model loads, regardless of the background filter radius, the default camera will <strong>accurately align and fit to a 1x radius distance of the model's centroid</strong>, placing the subject directly in the center at close range.</li>
         <li><strong>Toggle Render Mode & Clipping Rules</strong>:
           <ul>
