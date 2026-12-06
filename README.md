@@ -7,9 +7,10 @@ For the best experience, use the latest version of Chrome, Edge, or Safari. Vide
 ## Features
 
 - Load public 3DGS models directly from KIRI Engine, Polycam, Luma, and Insta360 share links
-- Download PLY, Splat, and Insta360 SOG assets automatically, and unpack compressed Luma PLY files locally in the browser
+- Prefer SOG for KIRI Engine and Insta360 shares, retry other available formats after loading errors, and unpack compressed Luma PLY files locally in the browser
 - Switch smoothly between Particle Mode and 3D Reality
 - Pause or resume automatic model rotation while previewing and adjusting render modes
+- Explore loaded models in desktop Walk Mode with WASD, Space to jump, left-click free look, and right-drag panning
 - Adjust particle size, brightness, density, opacity, softness, and independent Particle Mode background cropping
 - Crop 3DGS content with editable ellipsoid or box volumes and direct X/Y/Z face handles
 - Paint and confirm surface-aware Gaussian splat erasures, with brush sizing and undo support
