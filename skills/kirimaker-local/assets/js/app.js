@@ -13,6 +13,7 @@ import { LandingBackground } from './landingBackground.js';
 
 const MAX_INTERACTIVE_PIXEL_RATIO = 1.5;
 const RENDERER_VISIBILITY_EPSILON = 0.002;
+const RENDERER_IMPORT_TIMEOUT_MS = 20000;
 const DESKTOP_NAVIGATION_MOVE_SPEED = 0.55;
 const DESKTOP_NAVIGATION_ACCELERATION = 12;
 const DESKTOP_NAVIGATION_JUMP_SPEED = 0.72;
@@ -3251,6 +3252,7 @@ async function loadFromUrl() {
           return true;
         } catch (error) {
           if (processingStarted) disposeModel();
+          if (error.code === 'RENDERER_UNAVAILABLE') throw error;
           lastLoadError = error;
           console.warn(`Failed to load ${fileFormat} model from ${tryUrl.substring(0, 60)}:`, error);
         }
@@ -3452,8 +3454,17 @@ async function processBuffer(buffer, name, isFreshLoad = false, options = {}) {
   // 1. Ensure Spark 2.0 Engine is dynamically loaded on demand (prevents slow page loading)
   if (!state.sparkRenderer) {
     updateLoadingProgress(0.72, 'Loading rendering engine...');
+    let importTimeoutId;
     try {
-      const sparkModule = await import('@sparkjsdev/spark');
+      const sparkModule = await Promise.race([
+        import('@sparkjsdev/spark'),
+        new Promise((_, reject) => {
+          importTimeoutId = setTimeout(
+            () => reject(new Error('Rendering engine download timed out')),
+            RENDERER_IMPORT_TIMEOUT_MS
+          );
+        }),
+      ]);
       const {
         SparkRenderer,
         SplatMesh,
@@ -3477,7 +3488,11 @@ async function processBuffer(buffer, name, isFreshLoad = false, options = {}) {
       state.sparkPainterApi = { RgbaArray, readRgbaArray, dyno };
     } catch (err) {
       console.error('Failed to load rendering engine dynamically:', err);
-      throw err;
+      const error = new Error(`Rendering engine unavailable: ${err.message}`);
+      error.code = 'RENDERER_UNAVAILABLE';
+      throw error;
+    } finally {
+      clearTimeout(importTimeoutId);
     }
   }
   // Always add Spark renderer to scene
